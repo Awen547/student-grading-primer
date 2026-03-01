@@ -1,13 +1,14 @@
-const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
+// 所有 API 请求都使用相对路径 /api/...
+// 这样会由前端容器中的 Nginx 代理到后端服务
 
 export const getStudents = async () => {
-  const res = await fetch(`${API_BASE}/students`);
+  const res = await fetch('/api/students');
   if (!res.ok) throw new Error('Failed to load students');
   return res.json();
-}
+};
 
 export const createStudent = async (student) => {
-  const res = await fetch(`${API_BASE}/students`, {
+  const res = await fetch('/api/students', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(student),
@@ -17,10 +18,10 @@ export const createStudent = async (student) => {
     throw new Error(err.error || 'Failed to create student');
   }
   return res.json();
-}
+};
 
 export const updateStudent = async (id, student) => {
-  const res = await fetch(`${API_BASE}/students/${id}`, {
+  const res = await fetch(`/api/students/${id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(student),
@@ -30,13 +31,13 @@ export const updateStudent = async (id, student) => {
     throw new Error(err.error || 'Failed to update student');
   }
   return res.json();
-}
+};
 
 export const deleteStudent = async (id) => {
-  const res = await fetch(`${API_BASE}/students/${id}`, { method: 'DELETE' });
+  const res = await fetch(`/api/students/${id}`, { method: 'DELETE' });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
     throw new Error(err.error || 'Failed to delete student');
   }
   return res.json();
-}
+};
