@@ -41,3 +41,14 @@ export const deleteStudent = async (id) => {
   }
   return res.json();
 };
+
+// ✅ 新增：获取统计信息
+export const getStats = async () => {
+  const res = await fetch('/api/stats');
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to load statistics');
+  }
+  return res.json();
+};
+
